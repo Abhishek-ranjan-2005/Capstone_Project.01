@@ -1,0 +1,356 @@
+/* ===== LATEX EDITOR PAGE ===== */
+.latex-page {
+  min-height: 100vh;
+  background-color: #13131f;
+  color: white;
+  display: flex;
+  flex-direction: column;
+}
+
+.latex-header {
+  padding: 25px 40px 15px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #2a2a3e;
+  background-color: #1e1e2e;
+}
+
+.latex-header-left h1 {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.latex-header-left h1 span {
+  color: #7c6af7;
+}
+
+.latex-header-left p {
+  color: #aaa;
+  font-size: 13px;
+  margin-top: 3px;
+}
+
+.latex-header-right {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+/* ===== FONT SELECTOR ===== */
+.font-selector {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #13131f;
+  border: 1px solid #2a2a3e;
+  border-radius: 8px;
+  padding: 6px 12px;
+  color: white;
+  font-size: 13px;
+}
+
+.font-selector select {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 13px;
+  outline: none;
+  cursor: pointer;
+}
+
+.font-selector select option {
+  background-color: #1e1e2e;
+  color: white;
+}
+
+/* ===== TEMPLATE SELECTOR ===== */
+.template-btn {
+  background-color: #2a2a3e;
+  color: white;
+  border: 1px solid #3a3a5e;
+  padding: 7px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.template-btn:hover {
+  background-color: #7c6af7;
+  border-color: #7c6af7;
+}
+
+.compile-btn {
+  background: linear-gradient(135deg, #7c6af7, #a78bfa);
+  color: white;
+  border: none;
+  padding: 8px 20px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 4px 15px rgba(124,106,247,0.3);
+}
+
+.compile-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(124,106,247,0.5);
+}
+
+/* ===== TEMPLATES PANEL ===== */
+.templates-panel {
+  background-color: #1e1e2e;
+  border-bottom: 1px solid #2a2a3e;
+  padding: 15px 40px;
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.template-card {
+  background-color: #13131f;
+  border: 1px solid #2a2a3e;
+  border-radius: 8px;
+  padding: 12px 18px;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+  font-size: 13px;
+  color: #aaa;
+}
+
+.template-card:hover {
+  border-color: #7c6af7;
+  color: white;
+  background-color: rgba(124,106,247,0.1);
+}
+
+.template-card.active {
+  border-color: #7c6af7;
+  background-color: rgba(124,106,247,0.15);
+  color: white;
+}
+
+.template-card h4 {
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 3px;
+  color: white;
+}
+
+.template-card p {
+  font-size: 11px;
+  color: #aaa;
+}
+
+/* ===== EDITOR LAYOUT ===== */
+.latex-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  flex: 1;
+  height: calc(100vh - 130px);
+}
+
+/* ===== CODE EDITOR SIDE ===== */
+.latex-editor-side {
+  border-right: 1px solid #2a2a3e;
+  display: flex;
+  flex-direction: column;
+}
+
+.editor-toolbar {
+  background-color: #1e1e2e;
+  padding: 8px 15px;
+  display: flex;
+  gap: 6px;
+  border-bottom: 1px solid #2a2a3e;
+  flex-wrap: wrap;
+}
+
+.toolbar-btn {
+  background-color: #2a2a3e;
+  color: #aaa;
+  border: none;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.toolbar-btn:hover {
+  background-color: #7c6af7;
+  color: white;
+}
+
+.monaco-wrapper {
+  flex: 1;
+  overflow: hidden;
+}
+
+/* ===== PREVIEW SIDE ===== */
+.latex-preview-side {
+  background-color: #f5f5f5;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.preview-toolbar {
+  background-color: #e0e0e0;
+  padding: 8px 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #ccc;
+}
+
+.preview-toolbar span {
+  font-size: 13px;
+  color: #555;
+  font-weight: 500;
+}
+
+.preview-download-btn {
+  background-color: #7c6af7;
+  color: white;
+  border: none;
+  padding: 5px 14px;
+  border-radius: 6px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.preview-download-btn:hover {
+  background-color: #6a58e0;
+}
+
+.latex-preview-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 40px;
+  background-color: white;
+}
+
+/* ===== RENDERED RESUME STYLES ===== */
+.rendered-resume {
+  font-family: var(--resume-font, 'Georgia, serif');
+  color: #1a1a1a;
+  max-width: 700px;
+  margin: 0 auto;
+  line-height: 1.5;
+}
+
+.rendered-resume .r-name {
+  font-size: 26px;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 5px;
+}
+
+.rendered-resume .r-contact {
+  text-align: center;
+  font-size: 12px;
+  color: #555;
+  margin-bottom: 15px;
+}
+
+.rendered-resume .r-divider {
+  border: none;
+  border-top: 2px solid #7c6af7;
+  margin: 10px 0;
+}
+
+.rendered-resume .r-section-title {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #7c6af7;
+  margin: 15px 0 8px 0;
+}
+
+.rendered-resume .r-entry {
+  margin-bottom: 12px;
+}
+
+.rendered-resume .r-entry-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+}
+
+.rendered-resume .r-bold {
+  font-weight: 700;
+}
+
+.rendered-resume .r-gray {
+  color: #777;
+  font-size: 12px;
+}
+
+.rendered-resume .r-desc {
+  font-size: 12px;
+  color: #444;
+  margin-top: 3px;
+  line-height: 1.6;
+}
+
+.rendered-resume .r-skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 5px;
+}
+
+.rendered-resume .r-skill {
+  background-color: #f0eeff;
+  color: #7c6af7;
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+}
+
+.rendered-resume .r-text {
+  font-size: 13px;
+  color: #333;
+  line-height: 1.7;
+}
+
+/* ===== ERROR BOX ===== */
+.latex-error {
+  background-color: rgba(248,113,113,0.1);
+  border: 1px solid #f87171;
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin: 15px;
+  color: #f87171;
+  font-size: 13px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+  .latex-layout {
+    grid-template-columns: 1fr;
+    height: auto;
+  }
+
+  .latex-editor-side {
+    height: 400px;
+  }
+
+  .latex-header {
+    flex-direction: column;
+    gap: 10px;
+    padding: 15px 20px;
+  }
+}

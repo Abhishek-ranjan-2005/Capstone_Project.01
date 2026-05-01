@@ -1,0 +1,510 @@
+/* ============================================================
+   Navbar.css — Dynamic, Modern, Fully Responsive
+   ============================================================ */
+ 
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap');
+ 
+/* ── CSS Variables ── */
+:root {
+  --nav-height: 68px;
+  --nav-bg: rgba(8, 8, 20, 0.82);
+  --nav-border: rgba(255, 255, 255, 0.07);
+  --nav-blur: blur(20px);
+  --accent: #6c63ff;
+  --accent-2: #ff6b9d;
+  --accent-glow: rgba(108, 99, 255, 0.35);
+  --text-primary: #f0f0ff;
+  --text-muted: rgba(200, 200, 230, 0.65);
+  --link-hover-bg: rgba(108, 99, 255, 0.12);
+  --cta-bg: linear-gradient(135deg, #6c63ff 0%, #ff6b9d 100%);
+  --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-smooth: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-spring: 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  --font: 'Outfit', sans-serif;
+}
+ 
+/* ── Reset ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+ 
+/* ============================================================
+   NAVBAR BASE
+   ============================================================ */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  height: var(--nav-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2.5rem;
+  background: var(--nav-bg);
+  backdrop-filter: var(--nav-blur);
+  -webkit-backdrop-filter: var(--nav-blur);
+  border-bottom: 1px solid var(--nav-border);
+  font-family: var(--font);
+  animation: navSlideDown 0.6s cubic-bezier(0.4, 0, 0.2, 1) both;
+  transition: background var(--transition-smooth), box-shadow var(--transition-smooth);
+}
+ 
+/* Animated top accent line */
+.navbar::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent), var(--accent-2), transparent);
+  background-size: 200% 100%;
+  animation: shimmerLine 3s linear infinite;
+}
+ 
+/* Subtle bottom glow */
+.navbar::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 10%;
+  right: 10%;
+  height: 1px;
+  background: radial-gradient(ellipse at center, var(--accent-glow), transparent 70%);
+  opacity: 0.6;
+}
+ 
+/* Scrolled state — add this via JS: document.querySelector('.navbar').classList.toggle('scrolled', window.scrollY > 20) */
+.navbar.scrolled {
+  background: rgba(8, 8, 20, 0.96);
+  box-shadow: 0 4px 32px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(108, 99, 255, 0.08);
+}
+ 
+/* ============================================================
+   LOGO
+   ============================================================ */
+.navbar-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  text-decoration: none;
+  color: var(--text-primary);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  position: relative;
+  padding: 0.4rem 0;
+  transition: transform var(--transition-spring);
+}
+ 
+.navbar-logo:hover {
+  transform: scale(1.04);
+}
+ 
+.logo-icon {
+  font-size: 1.4rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  background: linear-gradient(135deg, rgba(108, 99, 255, 0.2), rgba(255, 107, 157, 0.15));
+  border: 1px solid rgba(108, 99, 255, 0.3);
+  border-radius: 10px;
+  transition: box-shadow var(--transition-fast), transform var(--transition-spring);
+}
+ 
+.navbar-logo:hover .logo-icon {
+  box-shadow: 0 0 18px var(--accent-glow);
+  transform: rotate(-6deg) scale(1.1);
+}
+ 
+.navbar-logo span:last-child {
+  background: linear-gradient(135deg, #f0f0ff, var(--accent) 80%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+ 
+/* ============================================================
+   DESKTOP NAV LINKS
+   ============================================================ */
+.navbar-links {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  list-style: none;
+}
+ 
+.navbar-links li {
+  position: relative;
+}
+ 
+/* Entry animation stagger */
+.navbar-links li:nth-child(1) { animation: linkFadeIn 0.5s 0.15s both; }
+.navbar-links li:nth-child(2) { animation: linkFadeIn 0.5s 0.22s both; }
+.navbar-links li:nth-child(3) { animation: linkFadeIn 0.5s 0.29s both; }
+.navbar-links li:nth-child(4) { animation: linkFadeIn 0.5s 0.36s both; }
+.navbar-links li:nth-child(5) { animation: linkFadeIn 0.5s 0.43s both; }
+.navbar-links li:nth-child(6) { animation: linkFadeIn 0.5s 0.50s both; }
+ 
+.navbar-links a {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.5rem 0.9rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  text-decoration: none;
+  position: relative;
+  transition:
+    color var(--transition-fast),
+    background var(--transition-fast),
+    transform var(--transition-spring);
+  white-space: nowrap;
+}
+ 
+/* Hover underline sweep */
+.navbar-links a::after {
+  content: '';
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  transform: translateX(-50%);
+  transition: width var(--transition-smooth);
+}
+ 
+.navbar-links a:hover {
+  color: var(--text-primary);
+  background: var(--link-hover-bg);
+  transform: translateY(-2px);
+}
+ 
+.navbar-links a:hover::after {
+  width: calc(100% - 1.8rem);
+}
+ 
+.navbar-links a.active {
+  color: var(--text-primary);
+  background: rgba(108, 99, 255, 0.15);
+}
+ 
+.navbar-links a.active::after {
+  width: calc(100% - 1.8rem);
+  opacity: 1;
+}
+ 
+/* ── CTA Button (LaTeX Editor) ── */
+.navbar-cta {
+  position: relative !important;
+  padding: 0.45rem 1.1rem !important;
+  background: var(--cta-bg) !important;
+  color: #fff !important;
+  border-radius: 8px !important;
+  font-weight: 600 !important;
+  overflow: hidden;
+  box-shadow: 0 0 0 rgba(108, 99, 255, 0);
+  transition:
+    box-shadow var(--transition-smooth),
+    transform var(--transition-spring),
+    filter var(--transition-fast) !important;
+}
+ 
+.navbar-cta::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.18), transparent 60%);
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+ 
+.navbar-cta:hover {
+  transform: translateY(-3px) scale(1.04) !important;
+  box-shadow: 0 6px 28px rgba(108, 99, 255, 0.55), 0 2px 8px rgba(255, 107, 157, 0.3) !important;
+  filter: brightness(1.1);
+}
+ 
+.navbar-cta:hover::before {
+  opacity: 1;
+}
+ 
+.navbar-cta::after {
+  display: none !important; /* no underline for CTA */
+}
+ 
+.navbar-cta:active {
+  transform: translateY(0) scale(0.98) !important;
+}
+ 
+/* ============================================================
+   HAMBURGER BUTTON
+   ============================================================ */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  width: 40px;
+  height: 40px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--nav-border);
+  border-radius: 10px;
+  cursor: pointer;
+  padding: 0;
+  transition:
+    background var(--transition-fast),
+    border-color var(--transition-fast),
+    transform var(--transition-spring);
+}
+ 
+.hamburger:hover {
+  background: rgba(108, 99, 255, 0.15);
+  border-color: rgba(108, 99, 255, 0.4);
+  transform: scale(1.07);
+}
+ 
+.hamburger span {
+  display: block;
+  width: 20px;
+  height: 2px;
+  background: var(--text-primary);
+  border-radius: 2px;
+  transition:
+    transform var(--transition-smooth),
+    opacity var(--transition-fast),
+    width var(--transition-smooth);
+  transform-origin: center;
+}
+ 
+/* Open state → X icon */
+.hamburger.open span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+.hamburger.open span:nth-child(2) {
+  opacity: 0;
+  width: 0;
+}
+.hamburger.open span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+ 
+/* ============================================================
+   MOBILE MENU
+   ============================================================ */
+.mobile-menu {
+  display: none;
+  position: fixed;
+  top: var(--nav-height);
+  left: 0;
+  right: 0;
+  z-index: 999;
+  padding: 1rem 1.25rem 1.5rem;
+  background: rgba(8, 8, 20, 0.97);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-bottom: 1px solid var(--nav-border);
+  flex-direction: column;
+  gap: 0.3rem;
+  opacity: 0;
+  transform: translateY(-12px);
+  transition:
+    opacity var(--transition-smooth),
+    transform var(--transition-smooth);
+  pointer-events: none;
+}
+ 
+.mobile-menu.open {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: all;
+}
+ 
+.mobile-menu a {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  font-family: var(--font);
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  text-decoration: none;
+  border: 1px solid transparent;
+  transition:
+    color var(--transition-fast),
+    background var(--transition-fast),
+    border-color var(--transition-fast),
+    transform var(--transition-spring);
+  animation: mobileItemIn 0.35s both;
+}
+ 
+/* Stagger mobile items */
+.mobile-menu.open a:nth-child(1) { animation-delay: 0.04s; }
+.mobile-menu.open a:nth-child(2) { animation-delay: 0.08s; }
+.mobile-menu.open a:nth-child(3) { animation-delay: 0.12s; }
+.mobile-menu.open a:nth-child(4) { animation-delay: 0.16s; }
+.mobile-menu.open a:nth-child(5) { animation-delay: 0.20s; }
+.mobile-menu.open a:nth-child(6) { animation-delay: 0.24s; }
+ 
+.mobile-menu a:hover {
+  color: var(--text-primary);
+  background: var(--link-hover-bg);
+  border-color: rgba(108, 99, 255, 0.2);
+  transform: translateX(6px);
+}
+ 
+.mobile-menu a.active {
+  color: var(--text-primary);
+  background: rgba(108, 99, 255, 0.15);
+  border-color: rgba(108, 99, 255, 0.25);
+}
+ 
+/* Last link = CTA style in mobile */
+.mobile-menu a:last-child {
+  margin-top: 0.4rem;
+  background: var(--cta-bg);
+  color: #fff;
+  border-color: transparent;
+  font-weight: 600;
+  justify-content: center;
+}
+ 
+.mobile-menu a:last-child:hover {
+  filter: brightness(1.1);
+  box-shadow: 0 4px 20px rgba(108, 99, 255, 0.4);
+  transform: translateY(-2px);
+}
+ 
+/* Divider between nav links and CTA */
+.mobile-menu a:last-child::before {
+  display: none;
+}
+ 
+/* ============================================================
+   KEYFRAME ANIMATIONS
+   ============================================================ */
+@keyframes navSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+ 
+@keyframes shimmerLine {
+  0%   { background-position: -100% 0; }
+  100% { background-position: 200% 0; }
+}
+ 
+@keyframes linkFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+ 
+@keyframes mobileItemIn {
+  from {
+    opacity: 0;
+    transform: translateX(-16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+ 
+/* ============================================================
+   RESPONSIVE BREAKPOINTS
+   ============================================================ */
+ 
+/* ── Tablet (≤ 1024px) ── */
+@media (max-width: 1024px) {
+  .navbar {
+    padding: 0 1.75rem;
+  }
+  .navbar-links a {
+    padding: 0.45rem 0.7rem;
+    font-size: 0.85rem;
+  }
+}
+ 
+/* ── Small Tablet / Large Phone (≤ 768px) ── */
+@media (max-width: 768px) {
+  .navbar-links {
+    display: none;
+  }
+  .hamburger {
+    display: flex;
+  }
+  .mobile-menu {
+    display: flex;
+  }
+  .navbar {
+    padding: 0 1.25rem;
+  }
+}
+ 
+/* ── Mobile (≤ 480px) ── */
+@media (max-width: 480px) {
+  :root {
+    --nav-height: 60px;
+  }
+  .navbar {
+    padding: 0 1rem;
+  }
+  .navbar-logo {
+    font-size: 1.1rem;
+  }
+  .logo-icon {
+    width: 32px;
+    height: 32px;
+    font-size: 1.2rem;
+  }
+  .mobile-menu {
+    padding: 0.875rem 1rem 1.25rem;
+  }
+  .mobile-menu a {
+    font-size: 0.9rem;
+    padding: 0.65rem 0.875rem;
+  }
+}
+ 
+/* ── Tiny Mobile (≤ 360px) ── */
+@media (max-width: 360px) {
+  .navbar-logo span:last-child {
+    font-size: 1rem;
+  }
+}
+ 
+/* ============================================================
+   REDUCED MOTION SUPPORT
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
